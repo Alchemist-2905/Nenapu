@@ -1,0 +1,86 @@
+{
+  "greeting": {
+    "textKn": "ನಮಸ್ಕಾರ! ನಾನು ನೆನಪು. ನಿಮ್ಮ ಮಗನ ಕಡೆಯಿಂದ ನಿಮ್ಮನ್ನ ವಿಚಾರಿಸ್ಕೊಳ್ಳೋಕೆ ಫೋನ್ ಮಾಡಿದ್ದೀನಿ.",
+    "textEn": "Namaskara! I'm Nenapu. I'm calling on behalf of your son to check on you."
+  },
+  "med_morning": {
+    "textKn": "ಬೆಳಿಗ್ಗೆ ಮಾತ್ರೆ ತಗೊಂಡ್ರಾ?",
+    "textEn": "Did you take your morning tablets?"
+  },
+  "med_afternoon": {
+    "textKn": "ಮಧ್ಯಾಹ್ನದ ಮಾತ್ರೆ ತಗೊಂಡ್ರಾ?",
+    "textEn": "Did you take your afternoon tablets?"
+  },
+  "med_night": {
+    "textKn": "ರಾತ್ರಿ ಮಾತ್ರೆ ತಗೊಂಡ್ರಾ?",
+    "textEn": "Did you take your night tablets?"
+  },
+  "med_remind": {
+    "textKn": "ಪರವಾಗಿಲ್ಲ, ದಯವಿಟ್ಟು ಈಗ ತಗೊಳ್ಳಿ. ನಾನು ಮಗನಿಗೆ ತಿಳಿಸ್ತೀನಿ.",
+    "textEn": "That's okay — please take it now. I'll let your son know."
+  },
+  "food": {
+    "textKn": "ಇವತ್ತು ತಿಂಡಿ, ಊಟ ಎಲ್ಲಾ ಆಯ್ತಾ?",
+    "textEn": "Have you had your breakfast / meal today?"
+  },
+  "wellbeing": {
+    "textKn": "ಇವತ್ತು ಹೇಗಿದ್ದೀರಾ? ಏನಾದ್ರೂ ತೊಂದರೆ ಇದೆಯಾ?",
+    "textEn": "How are you feeling today? Any trouble at all?"
+  },
+  "followup_since": {
+    "textKn": "ಅಯ್ಯೋ… ಎಷ್ಟು ದಿನದಿಂದ ಹೀಗಿದೆ?",
+    "textEn": "Oh… since how many days has it been like this?"
+  },
+  "concern_noted": {
+    "textKn": "ಸರಿ, ಮಗನಿಗೆ ತಿಳಿಸ್ತೀನಿ. ಬೇಕಾದ್ರೆ ಡಾಕ್ಟರ್ ಹತ್ರ ಒಮ್ಮೆ ತೋರಿಸ್ಕೊಳ್ಳಿ.",
+    "textEn": "Okay, I'll tell your son. If needed, please show it to a doctor once."
+  },
+  "glad": {
+    "textKn": "ಕೇಳಿ ತುಂಬಾ ಸಂತೋಷ ಆಯ್ತು!",
+    "textEn": "So happy to hear that!"
+  },
+  "ack": {
+    "textKn": "ಸರಿ, ಆಯ್ತು.",
+    "textEn": "Okay, noted."
+  },
+  "message_child": {
+    "textKn": "ಮಗನಿಗೆ ಏನಾದ್ರೂ ಹೇಳಬೇಕಾ?",
+    "textEn": "Anything you'd like me to tell your son?"
+  },
+  "message_child_ask": {
+    "textKn": "ಹೇಳಿ, ಏನು ಹೇಳ್ಬೇಕು? ನಾನು ಹಾಗೇ ತಿಳಿಸ್ತೀನಿ.",
+    "textEn": "Go ahead, what should I tell him? I'll pass it on as it is."
+  },
+  "closing": {
+    "textKn": "ಸರಿ, ಚೆನ್ನಾಗಿರಿ. ನಾಳೆ ಮತ್ತೆ ಫೋನ್ ಮಾಡ್ತೀನಿ. ನಮಸ್ಕಾರ!",
+    "textEn": "Okay, take care. I'll call again tomorrow. Namaskara!"
+  },
+  "redflag": {
+    "textKn": "ಇದು ಮುಖ್ಯ. ನಾನು ಈಗಲೇ ನಿಮ್ಮ ಮಗನಿಗೆ ತಿಳಿಸ್ತೀನಿ. ತುಂಬಾ ಜಾಸ್ತಿ ಇದ್ರೆ ತಕ್ಷಣ 108 ಗೆ ಕರೆ ಮಾಡಿ.",
+    "textEn": "This is important. I'm telling your son right now. If it's very bad, call 108 immediately."
+  },
+  "medical_question": {
+    "textKn": "ಅದನ್ನ ಡಾಕ್ಟರ್ ಹತ್ರಾನೇ ಕೇಳಿ, ಆಯ್ತಾ? ನಾನು ಮಗನಿಗೂ ಹೇಳ್ತೀನಿ.",
+    "textEn": "Please ask the doctor about that, okay? I'll tell your son too."
+  },
+  "silence_1": {
+    "textKn": "ನಾನು ಕೇಳ್ತಾ ಇದ್ದೀನಿ, ನಿಧಾನವಾಗಿ ಹೇಳಿ.",
+    "textEn": "I'm listening — take your time."
+  },
+  "yesno_simplify": {
+    "textKn": "ಹೌದು ಅಥವಾ ಇಲ್ಲ ಅಂತ ಹೇಳಿದ್ರೆ ಸಾಕು.",
+    "textEn": "Just saying 'yes' or 'no' is enough."
+  },
+  "repeat_louder": {
+    "textKn": "ಕ್ಷಮಿಸಿ, ಸರಿಯಾಗಿ ಕೇಳಿಸ್ಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಜೋರಾಗಿ ಹೇಳ್ತೀರಾ?",
+    "textEn": "Sorry, I couldn't hear properly. Could you say it a little louder?"
+  },
+  "no_response_end": {
+    "textKn": "ಸರಿ, ಆಮೇಲೆ ಮತ್ತೆ ಫೋನ್ ಮಾಡ್ತೀನಿ. ಹುಷಾರಾಗಿರಿ.",
+    "textEn": "Okay, I'll call again later. Take care."
+  },
+  "retry_later": {
+    "textKn": "ಸರಿ, ಹದಿನೈದು ನಿಮಿಷ ಬಿಟ್ಟು ಮತ್ತೆ ಫೋನ್ ಮಾಡ್ತೀನಿ.",
+    "textEn": "Will try again in 15 minutes."
+  }
+}

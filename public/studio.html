@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5132">
+  <title>Voice Studio · Nenapu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%230f5132%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2214%22 fill=%22%23f2a900%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><span class="kn" lang="kn">ನೆನಪು</span><small>Nenapu</small></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="call.html">Try a call</a>
+        <a href="demo.html">Live demo</a>
+        <a href="family.html">Family</a>
+        <a href="studio.html" aria-current="page">Voice Studio</a>
+        <a href="setup.html">Add a parent</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="max-width:820px">
+    <h1>Voice Studio</h1>
+    <p style="max-width:60ch">Record these lines once in a warm Kannada voice. It takes about two minutes. Every call uses your recordings, so Amma hears a familiar, human voice instead of a robot.</p>
+    <p class="small muted" style="max-width:60ch">Tips: a quiet room, phone close to your mouth, speak slowly like you would to an elder. Lines without a recording fall back to the browser's Kannada voice, or captions only.</p>
+
+    <div id="studio-msg" hidden></div>
+
+    <div class="panel" style="display:grid;gap:4px">
+      <strong id="progress-text">Loading prompts…</strong>
+      <div class="progress" aria-hidden="true"><span id="progress-bar" style="width:0%"></span></div>
+    </div>
+
+    <ul class="clips" id="clips"></ul>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

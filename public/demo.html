@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5132">
+  <title>Live demo · Nenapu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%230f5132%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2214%22 fill=%22%23f2a900%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><span class="kn" lang="kn">ನೆನಪು</span><small>Nenapu</small></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="call.html">Try a call</a>
+        <a href="demo.html" aria-current="page">Live demo</a>
+        <a href="family.html">Family</a>
+        <a href="studio.html">Voice Studio</a>
+        <a href="setup.html">Add a parent</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="demo-main">
+    <p class="demo-intro"><b>Left:</b> Amma's phone, so answer the call and talk in Kannada. <b>Right:</b> her son's dashboard, updating live. Try saying <span class="kn" lang="kn">“ಎದಿ ನೋವು ಆಗಾಕ ಹತ್ತೈತಿ”</span> (chest pain is starting) and watch the urgent alert appear on the right.</p>
+    <div class="demo-grid">
+      <section class="demo-pane" aria-label="Amma's phone">
+        <h2><span>Amma's phone</span><span class="kn" lang="kn">ಅಮ್ಮನ ಫೋನ್</span></h2>
+        <iframe id="pane-call" title="Amma's phone call" allow="microphone; autoplay"></iframe>
+      </section>
+      <section class="demo-pane" aria-label="Son's dashboard">
+        <h2><span>Son's dashboard (live)</span><span class="kn" lang="kn">ಮಗನ ವರದಿ</span></h2>
+        <iframe id="pane-family" title="Family dashboard" allow="autoplay"></iframe>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    (async function () {
+      var N = window.Nenapu, q = '';
+      try {
+        var wanted = new URLSearchParams(location.search).get('parent');
+        var parents = (await N.api.parents()) || [];
+        var p = parents.find(function (x) { return x.id === wanted; }) || parents[0];
+        if (p) q = 'parent=' + encodeURIComponent(p.id) + '&';
+      } catch (e) { /* panes show their own friendly error */ }
+      document.getElementById('pane-call').src = 'call.html?' + q + 'embed=1';
+      document.getElementById('pane-family').src = 'family.html?' + q + 'embed=1';
+    })();
+  </script>
+</body>
+</html>

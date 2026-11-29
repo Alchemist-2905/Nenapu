@@ -1,0 +1,19 @@
+{
+  "name": "nenapu",
+  "version": "0.1.0",
+  "description": "Nenapu (ನೆನಪು) — a daily Kannada voice check-in call for elderly parents living alone.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nenapu — pitch deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --g:#0f5132; --g2:#1b6b46; --m:#f2a900; --bg:#fbf8f1; --ink:#1d2b24; --mute:#5b6b62; --card:#ffffff; --line:#e6dfcf; --red:#b42318; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body { font-family: 'Inter', 'Noto Sans Kannada', sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kn { font-family: 'Noto Sans Kannada', 'Inter', sans-serif; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; page-break-after: always; break-after: page; padding: 48px 64px 40px 64px; background: var(--bg); }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .bar { position: absolute; left: 0; top: 0; width: 100%; height: 10px; background: linear-gradient(90deg, var(--g) 0 78%, var(--m) 78% 100%); }
+  .num { position: absolute; right: 64px; bottom: 22px; font-size: 14px; color: var(--mute); }
+  .brand { position: absolute; left: 64px; bottom: 22px; font-size: 14px; color: var(--g); font-weight: 700; }
+  .src { position: absolute; left: 64px; right: 120px; bottom: 50px; font-size: 11.5px; line-height: 1.4; color: var(--mute); }
+  .kicker { font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--m); margin-bottom: 6px; }
+  h1 { font-size: 40px; line-height: 1.15; color: var(--g); font-weight: 800; margin-bottom: 22px; }
+  h2 { font-size: 22px; color: var(--g); font-weight: 800; margin-bottom: 10px; }
+  p, li { font-size: 19px; line-height: 1.45; }
+  ul { list-style: none; }
+  ul li { position: relative; padding-left: 22px; margin-bottom: 9px; }
+  ul li::before { content: ""; position: absolute; left: 0; top: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--m); }
+  .cols { display: grid; gap: 28px; }
+  .c2 { grid-template-columns: 1fr 1fr; }
+  .c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; }
+  .card.g { background: var(--g); color: #fff; border: none; }
+  .card.g h2 { color: var(--m); }
+  .card.m { background: #fff4d6; border-color: #f2d58a; }
+  b, strong { font-weight: 700; }
+  .big { font-size: 46px; font-weight: 800; color: var(--g); line-height: 1.05; }
+  .stat .lab { font-size: 16.5px; line-height: 1.35; margin-top: 6px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: #fff4d6; color: #7a5600; border: 1px solid #f2d58a; vertical-align: middle; }
+  .tag.r { background: #fde8e6; color: var(--red); border-color: #f5b5ae; }
+  table { border-collapse: collapse; width: 100%; }
+  th { text-align: left; font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); padding: 6px 12px; border-bottom: 2px solid var(--g); }
+  td { font-size: 17px; line-height: 1.35; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 700; color: var(--g); }
+  .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+  .step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  .step .n { width: 34px; height: 34px; border-radius: 50%; background: var(--g); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .step .kn { font-size: 19px; line-height: 1.45; color: var(--ink); font-weight: 600; }
+  .step .en { font-size: 15px; color: var(--mute); line-height: 1.35; }
+  .step.red { border-color: #f5b5ae; background: #fff7f6; }
+  .step.red .n { background: var(--red); }
+  .s4 .c3 p { font-size: 21px; } .s4 .card { padding: 24px 26px; }
+  .s9 li { font-size: 20px; margin-bottom: 12px; }
+  .s10 .c3 li { font-size: 18.5px !important; margin-bottom: 11px; }
+  .s11 .card p { font-size: 19.5px !important; } .s11 .card { padding: 22px 22px; }
+</style>
+</head>
+<body>
+
+<!-- 1 TITLE -->
+<section class="slide" style="background: var(--g); color:#fff; padding: 110px 80px;">
+  <div style="position:absolute; right:0; top:0; width:340px; height:100%; background: var(--m);"></div>
+  <div style="position:absolute; right:60px; top:200px; width:220px; text-align:center; color: var(--g);">
+    <div class="kn" style="font-size:96px; font-weight:800; line-height:1.2;">ನೆನಪು</div>
+    <div style="font-size:18px; font-weight:700; margin-top:8px;">"Nenapu" = memory / remembering</div>
+  </div>
+  <div style="max-width: 780px;">
+    <div style="font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color: var(--m);">India Runs on Voice · Scaler × Wispr Flow · Healthcare / everyday access</div>
+    <div style="font-size:88px; font-weight:800; margin-top:30px; line-height:1;">Nenapu</div>
+    <div style="font-size:34px; font-weight:700; margin-top:22px; line-height:1.25;">A daily Kannada phone call that checks on Amma, so her children in the city know she is okay.</div>
+    <div style="font-size:21px; margin-top:26px; line-height:1.5; color:#d9eadf;">Amma just talks on an ordinary call, even on a feature phone.<br>Her son or daughter gets a clear WhatsApp summary, and an urgent alert when something sounds wrong.</div>
+    <div style="font-size:18px; margin-top:44px; color:#fff;"><b>Ashish</b> · Founder · Bangalore</div>
+  </div>
+</section>
+
+<!-- 2 PROBLEM AND SOLUTION -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">1 · Problem and solution</div>
+  <h1>Parents age alone in towns. Children worry from the city.</h1>
+  <div class="cols c2">
+    <div class="card">
+      <h2>The problem</h2>
+      <ul>
+        <li><b>Who has it:</b> a 60+ parent in Mandya, Hubballi or Tumakuru living alone or with only a spouse, and a son or daughter working in Bangalore.</li>
+        <li>The daily phone call is rushed: "ಊಟ ಆಯ್ತಾ?" "ಹೂಂ." Missed tablets, a knee that has hurt for 3 days, or dizziness go unsaid.</li>
+        <li>Apps don't help: many parents can't read small screens, type, or use a smartphone at all.</li>
+        <li>Problems surface late, often as an emergency.</li>
+      </ul>
+    </div>
+    <div class="card g">
+      <h2>How Nenapu solves it</h2>
+      <ul>
+        <li><b>Every morning Nenapu calls Amma</b> in Kannada at a fixed time and asks 4–5 simple questions: tablets, food, how she feels, any message.</li>
+        <li><b>She just talks</b>, in her own dialect and mixed Kannada-English ("BP tablet", "sugar").</li>
+        <li><b>The child gets a summary</b> on WhatsApp / dashboard: tablets ✓/✗, ate, mood, concerns with duration, a message from Amma.</li>
+        <li><b>Urgent alert in seconds</b> for chest pain, fall, breathlessness, dizziness, or a missed call.</li>
+        <li><b>Never diagnoses.</b> It tells the family and says "call 108 / see a doctor".</li>
+      </ul>
+    </div>
+  </div>
+  <div class="brand">Nenapu ನೆನಪು</div><div class="num">2</div>
+</section>
+
+<!-- 3 HOW IT WORKS -->
+<section class="slide" style="padding-top:40px;">
+  <div class="bar"></div>
+  <div class="kicker">How it works · one call, about 2 minutes</div>
+  <h1 style="margin-bottom:14px;">The voice flow, step by step</h1>
+  <div class="flow">
+    <div class="step"><div class="n">1</div><div><div class="kn">ನಮಸ್ಕಾರ! ನಾನು ನೆನಪು. ನಿಮ್ಮ ಮಗನ ಕಡೆಯಿಂದ ಕರೆ ಮಾಡಿದ್ದೀನಿ.</div><div class="en">Hello! I'm Nenapu, calling on behalf of your son.</div></div></div>
+    <div class="step"><div class="n">2</div><div><div class="kn">ಬೆಳಿಗ್ಗೆಯ ಮಾತ್ರೆ ತಗೊಂಡ್ರಾ?</div><div class="en">Did you take your morning tablet? (one question per medicine slot; if no, a gentle reminder and the son is told)</div></div></div>
+    <div class="step"><div class="n">3</div><div><div class="kn">ಇವತ್ತು ತಿಂಡಿ / ಊಟ ಆಯ್ತಾ?</div><div class="en">Have you eaten today?</div></div></div>
+    <div class="step"><div class="n">4</div><div><div class="kn">ಇವತ್ತು ಹೇಗಿದ್ದೀರಾ? ಏನಾದ್ರೂ ತೊಂದರೆ ಇದೆಯಾ?</div><div class="en">How are you today? Any trouble? (open answer: mood and concerns are extracted)</div></div></div>
+    <div class="step"><div class="n">5</div><div><div class="kn">ಎಷ್ಟು ದಿನದಿಂದ ಹೀಗಿದೆ?</div><div class="en">Since how many days? (only if she mentions a concern, e.g. "ಮಂಡಿ ನೋವು", knee pain)</div></div></div>
+    <div class="step"><div class="n">6</div><div><div class="kn">ಮಗನಿಗೆ ಏನಾದ್ರೂ ಹೇಳಬೇಕಾ?</div><div class="en">Anything you want to tell your son? (saved word for word)</div></div></div>
+    <div class="step red"><div class="n">!</div><div><div class="kn">ಇದು ಮುಖ್ಯ. ನಾನು ಈಗಲೇ ನಿಮ್ಮ ಮಗನಿಗೆ ತಿಳಿಸ್ತೀನಿ. ತುಂಬಾ ಜಾಸ್ತಿ ಇದ್ರೆ ತಕ್ಷಣ 108 ಗೆ ಕರೆ ಮಾಡಿ.</div><div class="en">Red flag heard at any step: "This is important. I'm telling your son now. If it's severe, call 108." Urgent alert sent before the call ends.</div></div></div>
+    <div class="step" style="background:#fff4d6; border-color:#f2d58a;"><div class="n" style="background:var(--m); color:var(--g);">✓</div><div><div style="font-size:17px; font-weight:700; color:var(--g); line-height:1.4;">Son's WhatsApp summary</div><div class="en" style="color:var(--ink);">Morning tablets ✓ · Ate ✓ · Knee pain since 3 days ⚠ · Amma says: "ಭಾನುವಾರ ಬಾ" (come on Sunday)</div></div></div>
+  </div>
+  <div class="brand">Nenapu ನೆನಪು</div><div class="num">3</div>
+</section>
+
+<!-- 4 WHY VOICE -->
+<section class="slide s4">
+  <div class="bar"></div>
+  <div class="kicker">Why voice</div>
+  <h1>For this user, voice is the only interface that works</h1>
+  <div class="cols c3">
+    <div class="card"><h2>No screen needed</h2><p>A normal incoming call is the one piece of technology every parent already uses. Works on a ₹1,200 feature phone or a landline. Nothing to install, charge, unlock or update.</p></div>
+    <div class="card"><h2>No reading or typing</h2><p>Many elders can't comfortably read English, type in Kannada script, or see small text. Speaking their own language needs no literacy and no learning.</p></div>
+    <div class="card"><h2>Voice carries the signal</h2><p>"ಎದಿ ನೋವು ಆಗಾಕ ಹತ್ತೈತಿ" (chest pain is starting) said in a North Karnataka dialect is a red flag that no tick-box form would capture. Silence matters too: no answer is itself a signal.</p></div>
+  </div>
+  <div class="card g" style="margin-top:26px;">
+    <p style="font-size:21px;"><b style="color:var(--m);">Design rule:</b> the parent never sees a screen. Everything visual in Nenapu (dashboard, setup, summaries) is for the child, who is comfortable with a smartphone. The parent's whole experience is a 2-minute conversation in Kannada.</p>
+  </div>
+  <div class="brand">Nenapu ನೆನಪು</div><div class="num">4</div>
+</section>
+
+<!-- 5 WHO IT IS FOR -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">2 · Who it is for</div>
+  <h1>Two users, one family, and a large and growing group</h1>
+  <div class="cols" style="grid-template-columns: 1fr 1.55fr; gap:26px;">
+    <div>
+      <div class="card" style="margin-bottom:14px;"><h2>Voice user: the parent</h2><p style="font-size:17.5px;">60+, lives in a town, speaks Kannada (often mixed with English words), may not read, may only have a basic phone.</p></div>
+      <div class="card m"><h2>Paying user: the child</h2><p style="font-size:17.5px;">25–40, works in Bangalore or another city or abroad, sets up the parent and reads the WhatsApp summary.</p></div>
+    </div>
+    <div class="cols c2" style="gap:14px;">
+      <div class="card stat"><div class="big">149 M</div><div class="lab">Indians aged 60+ in 2022 (10.5%), rising to <b>347 M (20.8%) by 2050</b>.<sup>1</sup></div></div>
+      <div class="card stat"><div class="big">~26%</div><div class="lab">of Indians 60+ live <b>alone (5.7%)</b> or <b>with only their spouse (20.3%)</b>.<sup>2</sup></div></div>
+      <div class="card stat"><div class="big">4.37 Cr</div><div class="lab">Kannada speakers (Census 2011), our first language market.<sup>3</sup> Karnataka has an estimated <b>~55 lakh people aged 60+</b>.<sup>4</sup></div></div>
+      <div class="card stat"><div class="big">45.6 Cr</div><div class="lab">internal migrants in India (Census 2011); the migrant workforce is estimated at over 10 crore.<sup>5</sup></div></div>
+    </div>
+  </div>
+  <div class="card g" style="margin-top:14px; padding:12px 22px;"><p style="font-size:17.5px;"><b style="color:var(--m);">Our estimate (not a published figure):</b> 26% × 149 M ≈ <b>3.9 crore elders in India</b> live alone or only with a spouse; the same share of Karnataka's ~55 lakh gives <b>~14 lakh elders in Karnataka</b>, our first addressable group. (Combines 2017–18 survey shares with later population figures.)</p></div>
+  <div class="src">1. UNFPA &amp; IIPS, India Ageing Report 2023, p.2 · 2. LASI Wave 1 (2017–18), weighted, via Nagargoje et al., Sci. Reports 2022 · 3. Census 2011 language data, via The News Minute · 4. Karnataka Health Dept estimate from 2011 Census projection, via Deccan Herald (2021) · 5. Lok Sabha Unstarred Q.3570, 20 Dec 2021 (Census 2011; Economic Survey 2016–17)</div>
+  <div class="brand">Nenapu ನೆನಪು</div><div class="num">5</div>
+</section>
+
+<!-- 6 FAILURE HANDLING -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Handling things going wrong</div>
+  <h1>Real calls are messy. Nenapu is built for that.</h1>
+  <table>
+    <tr><th style="width:24%">Situation</th><th>What Nenapu does</th></tr>
+    <tr><td>Silence</td><td>After 8 s: <span class="kn">"ನಾನು ಕೇಳ್ತಾ ಇದ್ದೀನಿ, ನಿಧಾನವಾಗಿ ಹೇಳಿ."</span> (I'm listening, say it slowly). Second time: "just say yes or no". Third: ends politely, family gets a warning.</td></tr>
+    <tr><td>Noise / unclear</td><td>Unclear speech is asked again, not guessed: <span class="kn">"ಕ್ಷಮಿಸಿ, ಸರಿಯಾಗಿ ಕೇಳಿಸ್ಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಜೋರಾಗಿ ಹೇಳ್ತೀರಾ?"</span> (Sorry, didn't hear, a bit louder?) and the question is re-asked.</td></tr>
+    <tr><td>Dialects &amp; mixed language</td><td>Lexicon covers Kannada script, Kanglish, English, some Hindi, and dialect forms such as <span class="kn">ಹೌದ್ರಿ, ಇಲ್ಲರಿ, ತಗೊಂಡೀನಿ, ಎದಿ ನೋವು</span>. "BP tablet ತಗೊಂಡೆ" works.</td></tr>
+    <tr><td>Missed call</td><td>Not answered: Nenapu tries again later. Missed twice: family alert "Amma didn't pick up twice today". Hang-up midway: partial report saved.</td></tr>
+    <tr><td>Medical questions</td><td><b>Never gives medical advice or a diagnosis.</b> "Which tablet should I take?" gets <span class="kn">"ಅದನ್ನ ಡಾಕ್ಟರ್ ಹತ್ರ ಕೇಳಿ."</span> (Ask the doctor), and the question is passed to the child.</td></tr>
+    <tr><td>Red flags</td><td>Chest pain, fall, breathlessness, fainting, severe dizziness, stroke signs: checked on every sentence. Urgent alert sent immediately, and Amma is told to call 108 if severe.</td></tr>
+  </table>
+  <div class="brand">Nenapu ನೆನಪು</div><div class="num">6</div>
+</section>
+
+<!-- 7 DEPENDENCIES -->
+<section class="slide" style="padding-top:40px;">
+  <div class="bar"></div>
+  <div class="kicker">3 · What it depends on</div>
+  <h1 style="margin-bottom:12px;">Every service has a fallback; the core works offline</h1>
+  <table>
+    <tr><th style="width:17%">Layer</th><th style="width:33%">Uses today</th><th>If it gets costly or stops working</th></tr>
+    <tr><td>Understanding</td><td>Built-in rule-based Kannada / Kanglish / dialect engine (our code, offline). Optional LLM (Claude or OpenAI) for open answers.</td><td>LLM is optional with a 6 s timeout; any error falls back to rules silently. The LLM is swappable, including open models self-hosted. Red-flag detection never depends on the LLM.</td></tr>
+    <tr><td>Speech to text</td><td>Prototype: Chrome speech recognition (kn-IN, no key). Optional Sarvam AI.</td><td>Switch to government-run Bhashini (MeitY) or self-host open-source AI4Bharat IndicConformer Kannada models.</td></tr>
+    <tr><td>Nenapu's voice</td><td>Warm human prompts recorded once in Voice Studio. Optional Sarvam text-to-speech.</td><td>Recorded clips cost nothing per call and need no API. Then browser voice, then captions. Open Indic TTS can be self-hosted.</td></tr>
+    <tr><td>Phone calls</td><td>Twilio or Exotel (planned for the pilot). Browser-simulated call in this prototype.</td><td>Multiple telephony providers behind one interface; move to the cheapest Indian provider or bulk rates.</td></tr>
+    <tr><td>Alerts</td><td>WhatsApp share link (no key) + family dashboard.</td><td>Add SMS / an automated voice call to the child as a backup channel.</td></tr>
+  </table>
+  <div class="src">Bhashini: PIB release, 12 Mar 2026 (23 voice languages; access terms to be confirmed) · AI4Bharat IndicConformer Kannada ASR listed on IndiaAI AIKosh</div>
+  <div class="brand">Nenapu ನೆನಪು</div><div class="num">7</div>
+</section>
+
+<!-- 8 BUSINESS MODEL -->
+<section class="slide">
+  <div class="bar"></div>
+  <div class="kicker">Business model</div>
+  <h1>The child pays a small monthly family subscription</h1>
+  <div class="cols" style="grid-template-columns: 1fr 1.25fr; gap:26px;">
+    <div>
+      <div class="card m" style="margin-bottom:14px;">
+        <span class="tag">Hypothesis to test</span>
+        <div class="big" style="margin-top:10px;">₹99–199<span style="font-size:24px;"> / month</span></div>
+        <p style="font-size:17.5px; margin-top:6px;">per parent: daily call, WhatsApp summary, urgent alerts. Pilot will test price points ₹99, ₹149, ₹199.</p>
+      </div>
+      <div class="card"><h2>Later revenue</h2><ul><li style="font-size:17px;">Family plan: both parents, more siblings</li><li style="font-size:17px;">Employer benefit for staff with parents back home</li><li style="font-size:17px;">Clinic / pharmacy partners (with consent)</li></ul></div>
+    </div>
+    <div class="card">
+      <h2>Cost per call <span class="tag">Estimate</span></h2>
+      <table>
+        <tr><th>Item, per minute of call</th><th style="width:30%">Estimate</th></tr>
+        <tr><td style="font-weight:600;color:var(--ink);">Phone minute (Exotel doesn't publish rates; third-party reported)</td><td>₹0.80–1.15</td></tr>
+        <tr><td style="font-weight:600;color:var(--ink);">Kannada speech-to-text (Sarvam, pay as you go)</td><td>₹0.49</td></tr>
+        <tr><td style="font-weight:600;color:var(--ink);">Nenapu's voice (recorded prompts)</td><td>₹0</td></tr>
+        <tr><td style="font-weight:600;color:var(--ink);">LLM extraction (optional, our rough estimate)</td><td>&lt; ₹0.10</td></tr>
+        <tr><td>Total per 1-min call</td><td><b>~₹1.3–1.7</b></td></tr>
+      </table>
+      <p style="font-size:16.5px; margin-top:10px;">≈ <b>₹40–55 a month</b> for one 1-minute call a day; a 2-minute call ≈ ₹80–105. Self-hosted open models and bulk telephony rates cut this further.</p>
+    </div>
+  </div>
+  <div class="src">Sarvam AI pricing page (docs.sarvam.ai, STT ₹0.49/min pay-as-you-go, excl. GST) · Exotel per-minute: CloudTalk "Exotel pricing" (2026) citing DialNexa: ₹0.80 local / ₹1.15 national, unverified · All totals are our estimates, excl. GST and WhatsApp messaging</div>
+  <div class="brand">Nenapu ನೆನಪು</div><div class="num">8</div>
+</section>
+
+<!-- 9 COMPETITION -->
+<section class="slide s9">
+  <div class="bar"></div>
+  <div class="kicker">Where Nenapu fits</div>
+  <h1>Elder care today is human-heavy, app-based, or premium</h1>
+  <div class="cols c2">
+    <div class="card">
+      <h2>What exists</h2>
+      <ul>
+        <li><b>Emoha Elder Care</b>: packages from ₹107/month to ₹9,999; remote caregivers who check in, fall sensors, community.</li>
+        <li><b>Samarth Care</b>: care app for families, 24x7 emergency response team.</li>
+        <li><b>Khyaal</b>: app for seniors (digital literacy, entertainment, assistance); 2M+ registered seniors.</li>
+        <li><b>KITES Senior Care</b> (Bengaluru): post-hospital, dementia, palliative care; packages from ₹60,000/month.</li>
+      </ul>
+    </div>
+    <div class="card g">
+      <h2>What's different about Nenapu</h2>
+      <ul>
+        <li><b>A call every day</b> at a fixed time, at a cost that stays low because no human caller is needed.</li>
+        <li><b>Works on a feature phone</b>: no app, no smartphone for the parent.</li>
+        <li><b>Kannada first, dialect-aware</b>, not English with a translation layer.</li>
+        <li><b>Structured signal for the child</b>: tablets, food, mood, concern duration, red flags.</li>
+        <li><b>Complements</b> human services: Nenapu can hand an urgent case to a care partner.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">Emoha, KITES: ThePrint, 5 Mar 2025 · Samarth Care, Khyaal: YourStory, Dec 2024</div>
+  <div class="brand">Nenapu ನೆನಪು</div><div class="num">9</div>
+</section>
+
+<!-- 10 LAUNCH PLAN -->
+<section class="slide s10">
+  <div class="bar"></div>
+  <div class="kicker">4 · Launch plan</div>
+  <h1>First users, then growth</h1>
+  <div class="cols c3" style="gap:20px;">
+    <div class="card">
+      <span class="tag">Months 0–2</span>
+      <h2 style="margin-top:10px;">20-family pilot</h2>
+      <ul>
+        <li style="font-size:17px;">Bangalore families with parents in Mandya, Mysuru, Tumakuru, Hubballi, from our own network.</li>
+        <li style="font-size:17px;">Free, real phone calls, daily feedback from children.</li>
+        <li style="font-size:17px;">Measure: % calls answered, % completed, red flags caught, would you pay?</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Months 3–6</span>
+      <h2 style="margin-top:10px;">500 paying families</h2>
+      <ul>
+        <li style="font-size:17px;">Bangalore tech-park and apartment WhatsApp groups; Kannada community groups.</li>
+        <li style="font-size:17px;">Referral: "Share Amma's summary" message carries an invite.</li>
+        <li style="font-size:17px;">Test ₹99 / ₹149 / ₹199 pricing; 1-month free trial.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Months 6–12</span>
+      <h2 style="margin-top:10px;">Channels that scale</h2>
+      <ul>
+        <li style="font-size:17px;">Employers in Bangalore as an employee benefit.</li>
+        <li style="font-size:17px;">Town pharmacies and clinics: sign-up at the counter.</li>
+        <li style="font-size:17px;">Kannadigas abroad (Gulf, US) whose parents live in Karnataka.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card g" style="margin-top:20px; padding:14px 24px;"><p style="font-size:18.5px;"><b style="color:var(--m);">Pilot success bar (our targets):</b> 80% of calls answered, 70% of children read the summary daily, 4-week retention above 60%, at least 1 in 3 pilot families ready to pay.</p></div>
+  <div class="brand">Nenapu ನೆನಪು</div><div class="num">10</div>
+</section>
+
+<!-- 11 ROADMAP -->
+<section class="slide s11">
+  <div class="bar"></div>
+  <div class="kicker">Roadmap</div>
+  <h1>From one language to every Indian home</h1>
+  <div class="cols" style="grid-template-columns: repeat(4, 1fr); gap:18px;">
+    <div class="card"><h2>More languages</h2><p style="font-size:17.5px;">Hindi, Tamil, Telugu, Marathi next. The flow is the same; each language adds prompts, a lexicon and dialect forms.</p></div>
+    <div class="card"><h2>Voice notes from family</h2><p style="font-size:17.5px;">The child records "Amma, I'll come on Sunday" and Nenapu plays it at the end of tomorrow's call.</p></div>
+    <div class="card"><h2>Doctor share</h2><p style="font-size:17.5px;">With consent, a 30-day summary (missed tablets, recurring pain, mood) the family can show the doctor.</p></div>
+    <div class="card"><h2>Scam-call warnings</h2><p style="font-size:17.5px;">Short Kannada reminders: "never share OTP"; Amma can say "someone asked for my bank details" and the child is alerted.</p></div>
+  </div>
+  <div class="card m" style="margin-top:22px;"><p style="font-size:19px;"><b>Also:</b> real telephony in the pilot (Twilio / Exotel), choice of call time and second evening call, Appa and Amma on one plan, a weekly trend view for the child.</p></div>
+  <div class="brand">Nenapu ನೆನಪು</div><div class="num">11</div>
+</section>
+
+<!-- 12 ASK -->
+<section class="slide" style="background: var(--g); color:#fff; padding: 110px 80px;">
+  <div style="position:absolute; left:0; bottom:0; width:100%; height:14px; background: var(--m);"></div>
+  <div style="font-size:16px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color: var(--m);">The ask</div>
+  <div style="font-size:52px; font-weight:800; margin-top:14px; line-height:1.15;">Help us put a daily Kannada call into 20 homes, then 500.</div>
+  <div class="cols c3" style="margin-top:36px; gap:22px;">
+    <div style="border-left:4px solid var(--m); padding-left:16px;"><div style="font-size:23px; font-weight:800; color:var(--m);">Pilot families</div><div style="font-size:18px; margin-top:6px; line-height:1.45;">Introductions to children in Bangalore with a parent in a Karnataka town.</div></div>
+    <div style="border-left:4px solid var(--m); padding-left:16px;"><div style="font-size:23px; font-weight:800; color:var(--m);">Voice &amp; telephony credits</div><div style="font-size:18px; margin-top:6px; line-height:1.45;">Kannada speech and phone-call credits to run the pilot on real calls.</div></div>
+    <div style="border-left:4px solid var(--m); padding-left:16px;"><div style="font-size:23px; font-weight:800; color:var(--m);">Clinical advisor</div><div style="font-size:18px; margin-top:6px; line-height:1.45;">A geriatric doctor to review red-flag rules and safe wording.</div></div>
+  </div>
+  <div style="margin-top:54px; display:flex; align-items:baseline; gap:24px;">
+    <div class="kn" style="font-size:44px; font-weight:800; color:var(--m);">ನೆನಪು</div>
+    <div style="font-size:24px; line-height:1.4;">Amma just talks. You know she's okay.</div>
+  </div>
+  <div style="font-size:17px; margin-top:16px; color:#d9eadf;">Ashish · Founder, Nenapu · Bangalore · Prototype: <b style="color:#fff;">docker compose up</b> → localhost:3000, no keys needed</div>
+</section>
+
+</body>
+</html>
