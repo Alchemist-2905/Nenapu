@@ -289,11 +289,17 @@ main.wrap { padding-top: 28px; padding-bottom: 64px; }
 .steps h3 { margin-bottom: 4px; }
 .steps p { margin: 0; color: var(--ink-2); font-size: .96rem; }
 
+@media (min-width: 640px) {
+  .actions { grid-template-columns: repeat(2, 1fr); }
+  .action-card { flex-direction: column; align-items: flex-start; min-height: 168px; }
+}
 @media (min-width: 760px) {
   .hero { grid-template-columns: 1.4fr 1fr; padding-top: 28px; }
-  .actions { grid-template-columns: repeat(3, 1fr); }
-  .action-card { flex-direction: column; align-items: flex-start; min-height: 174px; }
   .steps { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 960px) {
+  .actions { grid-template-columns: repeat(4, 1fr); }
+  .action-card { min-height: 184px; }
 }
 
 /* ---------- Call screen ---------- */
@@ -321,8 +327,8 @@ body.call-page { background: var(--paper-2); }
 .sb-battery i { display: block; width: 72%; height: 100%; background: currentColor; border-radius: 1px; }
 
 .phone-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 18px; font-size: .9rem; color: #D4DCF5; }
-.phone-top span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.phone-top a { color: #fff; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+.phone-top span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.phone-top a { color: #fff; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; flex: 0 0 auto; }
 .screen { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 6px 22px 22px; text-align: center; }
 
 /* Avatar + Headspace Sun Orb */
@@ -616,11 +622,11 @@ body.call-page { background: var(--paper-2); }
 .field .hint { font-size: .85rem; color: var(--ink-2); }
 .field .err { font-size: .88rem; color: var(--red); font-weight: 600; min-height: 0; }
 .field.invalid input, .field.invalid select { border-color: var(--red); }
-.two { display: grid; gap: 16px; }
+.two { display: grid; gap: 16px; align-items: start; }
 @media (min-width: 600px) { .two { grid-template-columns: 1fr 1fr; } }
 fieldset { border: 0; padding: 0; margin: 0; }
-.seg { display: flex; gap: 8px; flex-wrap: wrap; }
-.seg label { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 18px; border: 2px solid var(--line-strong); border-radius: 999px; background: #fff; cursor: pointer; font-weight: 600; transition: border-color .15s, background .15s; }
+.seg { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; align-self: start; }
+.seg label { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; min-width: 104px; padding: 6px 20px; border: 2px solid var(--line-strong); border-radius: 999px; background: #fff; cursor: pointer; font-weight: 600; transition: border-color .15s, background .15s; }
 .seg input { width: 20px; height: 20px; accent-color: var(--hs-orange); }
 .seg label:has(input:checked) { border-color: var(--hs-orange-bright); background: var(--hs-orange-100); color: var(--hs-orange-deep); }
 .med-row { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 14px; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-card); }
@@ -697,7 +703,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .live-section h3 { font-family: var(--font-display); font-size: .96rem; font-weight: 800; color: var(--hs-twilight); margin: 0 0 8px; flex: 0 0 auto; }
 .live-transcript { flex: 1.25 1 0; }
 .live-understood { flex: 1 1 0; }
-.live-scroll { overflow-y: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; }
+.live-scroll { overflow-y: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .live-empty { color: var(--ink-2); margin: 0; font-size: .95rem; }
 
 .tlines { list-style: none; margin: 0; padding: 0 2px 2px 0; display: grid; gap: 8px; }
@@ -749,3 +755,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .trend .chip { background: var(--hs-sage-100); border: 1px solid #C4E5D4; border-radius: 999px; padding: 6px 13px; font-size: 14px; font-weight: 600; color: #195E42; }
 .trend .chip.warn { background: var(--hs-yellow-100); border-color: #F3D587; color: #6B4400; }
 .trend .chip.bad { background: var(--red-100); border-color: #F2B5AF; color: #7C1E17; }
+
+/* "Call again" sits on the dark phone screen: keep it a light outline button (white text on transparent). */
+#call-again { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .85); }
+#call-again:hover { background: rgba(255, 255, 255, .14); color: #fff; border-color: #fff; }

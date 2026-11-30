@@ -88,3 +88,6 @@ Elder care in India today is mostly human-led services, apps for seniors, or pre
 - Exotel per-minute (third-party reported, unverified). https://www.cloudtalk.io/blog/exotel-pricing/
 - Emoha, KITES: ThePrint, 5 Mar 2025. https://theprint.in/ground-reports/indias-silver-economy-is-booming-app-startups-part-time-daughters-dementia-centres/2533818
 - Samarth Care, Khyaal: YourStory, Dec 2024. https://yourstory.com/2024/12/reimagining-elder-care-startups-innovating-greying-population-senior
+
+## Roadmap headline for the finale: regime-based call schedule
+If asked "what's next?": the son enters meal times and, for each tablet, which meal it goes with and whether it's taken before, with or after food (e.g. A + B at breakfast, A + B + C after lunch, D after dinner). Nenapu then calls at exactly those times and asks only that meal's questions ("ಊಟ ಆಯ್ತಾ?" plus that meal's tablets), reusing the recorded morning, afternoon and night prompts. The "how are you today?" check-in stays once a day, and the dashboard tracks each tablet at each time. This is what we'll build at the finale.
