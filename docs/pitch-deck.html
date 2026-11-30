@@ -42,8 +42,8 @@
   .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
   .step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
   .step .n { width: 34px; height: 34px; border-radius: 50%; background: var(--g); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-  .step .kn { font-size: 19px; line-height: 1.45; color: var(--ink); font-weight: 600; }
-  .step .en { font-size: 15px; color: var(--mute); line-height: 1.35; }
+  .step .en { font-size: 18.5px; line-height: 1.35; color: var(--ink); font-weight: 600; }
+  .step .kn { font-size: 16px; color: var(--mute); line-height: 1.4; font-weight: 400; margin-top: 3px; }
   .step.red { border-color: #f5b5ae; background: #fff7f6; }
   .step.red .n { background: var(--red); }
   .s4 .c3 p { font-size: 21px; } .s4 .card { padding: 24px 26px; }
@@ -66,7 +66,7 @@
     <div style="font-size:88px; font-weight:800; margin-top:30px; line-height:1;">Nenapu</div>
     <div style="font-size:34px; font-weight:700; margin-top:22px; line-height:1.25;">A daily Kannada phone call that checks on Amma, so her children in the city know she is okay.</div>
     <div style="font-size:21px; margin-top:26px; line-height:1.5; color:#d9eadf;">Amma just talks on an ordinary call, even on a feature phone.<br>Her son or daughter gets a clear WhatsApp summary, and an urgent alert when something sounds wrong.</div>
-    <div style="font-size:18px; margin-top:44px; color:#fff;"><b>Ashish</b> · Founder · Bangalore</div>
+    <div style="font-size:18px; margin-top:44px; color:#fff;"><b>Anoop, Supreeth &amp; Adarsh</b> · Team Nenapu · Bangalore</div>
   </div>
 </section>
 
@@ -105,14 +105,14 @@
   <div class="kicker">How it works · one call, about 2 minutes</div>
   <h1 style="margin-bottom:14px;">The voice flow, step by step</h1>
   <div class="flow">
-    <div class="step"><div class="n">1</div><div><div class="kn">ನಮಸ್ಕಾರ! ನಾನು ನೆನಪು. ನಿಮ್ಮ ಮಗನ ಕಡೆಯಿಂದ ಕರೆ ಮಾಡಿದ್ದೀನಿ.</div><div class="en">Hello! I'm Nenapu, calling on behalf of your son.</div></div></div>
-    <div class="step"><div class="n">2</div><div><div class="kn">ಬೆಳಿಗ್ಗೆಯ ಮಾತ್ರೆ ತಗೊಂಡ್ರಾ?</div><div class="en">Did you take your morning tablet? (one question per medicine slot; if no, a gentle reminder and the son is told)</div></div></div>
-    <div class="step"><div class="n">3</div><div><div class="kn">ಇವತ್ತು ತಿಂಡಿ / ಊಟ ಆಯ್ತಾ?</div><div class="en">Have you eaten today?</div></div></div>
-    <div class="step"><div class="n">4</div><div><div class="kn">ಇವತ್ತು ಹೇಗಿದ್ದೀರಾ? ಏನಾದ್ರೂ ತೊಂದರೆ ಇದೆಯಾ?</div><div class="en">How are you today? Any trouble? (open answer: mood and concerns are extracted)</div></div></div>
-    <div class="step"><div class="n">5</div><div><div class="kn">ಎಷ್ಟು ದಿನದಿಂದ ಹೀಗಿದೆ?</div><div class="en">Since how many days? (only if she mentions a concern, e.g. "ಮಂಡಿ ನೋವು", knee pain)</div></div></div>
-    <div class="step"><div class="n">6</div><div><div class="kn">ಮಗನಿಗೆ ಏನಾದ್ರೂ ಹೇಳಬೇಕಾ?</div><div class="en">Anything you want to tell your son? (saved word for word)</div></div></div>
-    <div class="step red"><div class="n">!</div><div><div class="kn">ಇದು ಮುಖ್ಯ. ನಾನು ಈಗಲೇ ನಿಮ್ಮ ಮಗನಿಗೆ ತಿಳಿಸ್ತೀನಿ. ತುಂಬಾ ಜಾಸ್ತಿ ಇದ್ರೆ ತಕ್ಷಣ 108 ಗೆ ಕರೆ ಮಾಡಿ.</div><div class="en">Red flag heard at any step: "This is important. I'm telling your son now. If it's severe, call 108." Urgent alert sent before the call ends.</div></div></div>
-    <div class="step" style="background:#fff4d6; border-color:#f2d58a;"><div class="n" style="background:var(--m); color:var(--g);">✓</div><div><div style="font-size:17px; font-weight:700; color:var(--g); line-height:1.4;">Son's WhatsApp summary</div><div class="en" style="color:var(--ink);">Morning tablets ✓ · Ate ✓ · Knee pain since 3 days ⚠ · Amma says: "ಭಾನುವಾರ ಬಾ" (come on Sunday)</div></div></div>
+    <div class="step"><div class="n">1</div><div><div class="en">Hello! I'm Nenapu, calling on behalf of your son.</div><div class="kn">ನಮಸ್ಕಾರ! ನಾನು ನೆನಪು. ನಿಮ್ಮ ಮಗನ ಕಡೆಯಿಂದ ಕರೆ ಮಾಡಿದ್ದೀನಿ.</div></div></div>
+    <div class="step"><div class="n">2</div><div><div class="en">Did you take your morning tablet? (one question per slot; if no, gentle reminder + son told)</div><div class="kn">ಬೆಳಿಗ್ಗೆಯ ಮಾತ್ರೆ ತಗೊಂಡ್ರಾ?</div></div></div>
+    <div class="step"><div class="n">3</div><div><div class="en">Have you eaten today?</div><div class="kn">ಇವತ್ತು ತಿಂಡಿ / ಊಟ ಆಯ್ತಾ?</div></div></div>
+    <div class="step"><div class="n">4</div><div><div class="en">How are you today? Any trouble? (open answer: mood and concerns are extracted)</div><div class="kn">ಇವತ್ತು ಹೇಗಿದ್ದೀರಾ? ಏನಾದ್ರೂ ತೊಂದರೆ ಇದೆಯಾ?</div></div></div>
+    <div class="step"><div class="n">5</div><div><div class="en">Since how many days? (only if she mentions a concern, e.g. knee pain)</div><div class="kn">ಎಷ್ಟು ದಿನದಿಂದ ಹೀಗಿದೆ?</div></div></div>
+    <div class="step"><div class="n">6</div><div><div class="en">Anything you want to tell your son? (saved word for word)</div><div class="kn">ಮಗನಿಗೆ ಏನಾದ್ರೂ ಹೇಳಬೇಕಾ?</div></div></div>
+    <div class="step red"><div class="n">!</div><div><div class="en">Red flag at any step: "This is important. I'm telling your son now. If severe, call 108."</div><div class="kn">ಇದು ಮುಖ್ಯ. ನಾನು ಈಗಲೇ ನಿಮ್ಮ ಮಗನಿಗೆ ತಿಳಿಸ್ತೀನಿ. ತುಂಬಾ ಜಾಸ್ತಿ ಇದ್ರೆ ತಕ್ಷಣ 108 ಗೆ ಕರೆ ಮಾಡಿ.</div></div></div>
+    <div class="step" style="background:#fff4d6; border-color:#f2d58a;"><div class="n" style="background:var(--m); color:var(--g);">✓</div><div><div style="font-size:18.5px; font-weight:700; color:var(--g); line-height:1.35;">Son's WhatsApp summary</div><div class="en" style="font-size:15.5px; font-weight:500; color:var(--ink); margin-top:3px;">Morning tablets ✓ · Ate ✓ · Knee pain since 3 days ⚠ · Amma says: "ಭಾನುವಾರ ಬಾ" (come on Sunday)</div></div></div>
   </div>
   <div class="brand">Nenapu ನೆನಪು</div><div class="num">3</div>
 </section>
@@ -179,7 +179,7 @@
   <h1 style="margin-bottom:12px;">Every service has a fallback; the core works offline</h1>
   <table>
     <tr><th style="width:17%">Layer</th><th style="width:33%">Uses today</th><th>If it gets costly or stops working</th></tr>
-    <tr><td>Understanding</td><td>Built-in rule-based Kannada / Kanglish / dialect engine (our code, offline). Optional LLM (Claude or OpenAI) for open answers.</td><td>LLM is optional with a 6 s timeout; any error falls back to rules silently. The LLM is swappable, including open models self-hosted. Red-flag detection never depends on the LLM.</td></tr>
+    <tr><td>Understanding</td><td>Built-in rule-based Kannada / Kanglish / dialect engine (our code, offline). No API keys used. An LLM (Claude or OpenAI) can be switched on later as an opt-in.</td><td>LLM is optional with a 6 s timeout; any error falls back to rules silently. The LLM is swappable, including open models self-hosted. Red-flag detection never depends on the LLM.</td></tr>
     <tr><td>Speech to text</td><td>Prototype: Chrome speech recognition (kn-IN, no key). Optional Sarvam AI.</td><td>Switch to government-run Bhashini (MeitY) or self-host open-source AI4Bharat IndicConformer Kannada models.</td></tr>
     <tr><td>Nenapu's voice</td><td>Warm human prompts recorded once in Voice Studio. Optional Sarvam text-to-speech.</td><td>Recorded clips cost nothing per call and need no API. Then browser voice, then captions. Open Indic TTS can be self-hosted.</td></tr>
     <tr><td>Phone calls</td><td>Twilio or Exotel (planned for the pilot). Browser-simulated call in this prototype.</td><td>Multiple telephony providers behind one interface; move to the cheapest Indian provider or bulk rates.</td></tr>
@@ -317,7 +317,7 @@
     <div class="kn" style="font-size:44px; font-weight:800; color:var(--m);">ನೆನಪು</div>
     <div style="font-size:24px; line-height:1.4;">Amma just talks. You know she's okay.</div>
   </div>
-  <div style="font-size:17px; margin-top:16px; color:#d9eadf;">Ashish · Founder, Nenapu · Bangalore · Prototype: <b style="color:#fff;">docker compose up</b> → localhost:3000, no keys needed</div>
+  <div style="font-size:17px; margin-top:16px; color:#d9eadf;">Anoop, Supreeth &amp; Adarsh · Team Nenapu · Bangalore · Prototype: <b style="color:#fff;">docker compose up</b> → localhost:3001, no keys needed</div>
 </section>
 
 </body>

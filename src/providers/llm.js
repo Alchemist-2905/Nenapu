@@ -1,4 +1,5 @@
 'use strict';
+const { getKey } = require('./keys');
 /**
  * Optional LLM enrichment for the open "how are you?" answer.
  *
@@ -16,8 +17,8 @@ const KINDS = new Set(['pain', 'sleep', 'mood', 'other']);
 const MOODS = new Set(['good', 'okay', 'low']);
 
 function mode() {
-  if (process.env.ANTHROPIC_API_KEY) return 'anthropic';
-  if (process.env.OPENAI_API_KEY) return 'openai';
+  if (getKey('ANTHROPIC_API_KEY')) return 'anthropic';
+  if (getKey('OPENAI_API_KEY')) return 'openai';
   return 'rules';
 }
 
@@ -68,7 +69,7 @@ async function callAnthropic(userText, signal) {
     signal,
     headers: {
       'content-type': 'application/json',
-      'x-api-key': process.env.ANTHROPIC_API_KEY,
+      'x-api-key': getKey('ANTHROPIC_API_KEY'),
       'anthropic-version': '2023-06-01',
     },
     body: JSON.stringify({
@@ -88,7 +89,7 @@ async function callOpenAI(userText, signal) {
   const res = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     signal,
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${getKey('OPENAI_API_KEY')}` },
     body: JSON.stringify({
       model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
       response_format: { type: 'json_object' },

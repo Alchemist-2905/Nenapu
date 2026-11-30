@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f5132">
+  <meta name="theme-color" content="#F47D31">
   <title>Live demo · Nenapu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%230f5132%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2214%22 fill=%22%23f2a900%22/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23F47D31%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2214%22 fill=%22%23FFD043%22/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/app.css">
 </head>
-<body>
+<body class="demo-page">
   <header class="site-header">
     <div class="wrap">
       <a class="logo" href="index.html"><span class="kn" lang="kn">ನೆನಪು</span><small>Nenapu</small></a>
@@ -25,33 +25,61 @@
     </div>
   </header>
 
-  <main class="demo-main">
-    <p class="demo-intro"><b>Left:</b> Amma's phone, so answer the call and talk in Kannada. <b>Right:</b> her son's dashboard, updating live. Try saying <span class="kn" lang="kn">“ಎದಿ ನೋವು ಆಗಾಕ ಹತ್ತೈತಿ”</span> (chest pain is starting) and watch the urgent alert appear on the right.</p>
-    <div class="demo-grid">
-      <section class="demo-pane" aria-label="Amma's phone">
-        <h2><span>Amma's phone</span><span class="kn" lang="kn">ಅಮ್ಮನ ಫೋನ್</span></h2>
+  <main class="stage">
+    <section class="stage-phone" aria-label="Amma's phone">
+      <div class="handset">
         <iframe id="pane-call" title="Amma's phone call" allow="microphone; autoplay"></iframe>
-      </section>
-      <section class="demo-pane" aria-label="Son's dashboard">
-        <h2><span>Son's dashboard (live)</span><span class="kn" lang="kn">ಮಗನ ವರದಿ</span></h2>
-        <iframe id="pane-family" title="Family dashboard" allow="autoplay"></iframe>
-      </section>
+      </div>
+    </section>
+
+    <div class="stage-right">
+      <div class="stage-bar">
+        <p class="stage-intro">Answer Amma's call and talk in Kannada. Try saying <span class="kn" lang="kn">“ಎದಿ ನೋವು ಆಗಾಕ ಹತ್ತೈತಿ”</span> (chest pain is starting) and watch the urgent alert reach her son.</p>
+        <div class="stage-actions">
+          <button class="btn btn-primary btn-small" id="btn-newcall" type="button">↻ New call</button>
+          <button class="btn btn-outline btn-small" id="btn-reset" type="button">Reset demo data</button>
+          <a class="btn btn-ghost btn-small" id="btn-fulldash" href="family.html" target="_blank" rel="noopener">Open dashboard in full</a>
+        </div>
+      </div>
+      <div id="stage-msg" hidden></div>
+
+      <div class="stage-panes">
+        <section class="pane pane-live" aria-labelledby="live-title">
+          <div class="pane-head">
+            <h2 id="live-title">Live call</h2>
+            <span class="live-state" id="live-state" data-state="loading" role="status">Loading…</span>
+          </div>
+          <div class="live-alert" id="live-alert" aria-live="assertive"></div>
+          <div class="live-body">
+            <div class="live-section live-transcript">
+              <h3>Conversation</h3>
+              <div class="live-scroll" id="t-scroll">
+                <p class="live-empty" id="t-empty">Press <b>Answer</b> on the phone. Everything Nenapu says and everything Amma says shows up here as it happens.</p>
+                <ol class="tlines" id="tlines" aria-live="polite"></ol>
+              </div>
+            </div>
+            <div class="live-section live-understood">
+              <h3>What Nenapu understood</h3>
+              <div class="live-scroll" id="u-scroll">
+                <p class="live-empty" id="u-empty">After each answer, the tablets, food, mood and any worries Nenapu picked up appear here.</p>
+                <div class="ugroups" id="ugroups" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pane pane-dash" aria-labelledby="dash-title">
+          <div class="pane-head">
+            <h2 id="dash-title">Son's dashboard</h2>
+            <span class="kn" lang="kn">ಮಗನ ವರದಿ</span>
+          </div>
+          <iframe id="pane-family" title="Family dashboard" allow="autoplay"></iframe>
+        </section>
+      </div>
     </div>
   </main>
 
   <script src="js/api.js"></script>
-  <script>
-    (async function () {
-      var N = window.Nenapu, q = '';
-      try {
-        var wanted = new URLSearchParams(location.search).get('parent');
-        var parents = (await N.api.parents()) || [];
-        var p = parents.find(function (x) { return x.id === wanted; }) || parents[0];
-        if (p) q = 'parent=' + encodeURIComponent(p.id) + '&';
-      } catch (e) { /* panes show their own friendly error */ }
-      document.getElementById('pane-call').src = 'call.html?' + q + 'embed=1';
-      document.getElementById('pane-family').src = 'family.html?' + q + 'embed=1';
-    })();
-  </script>
+  <script src="js/demo.js"></script>
 </body>
 </html>

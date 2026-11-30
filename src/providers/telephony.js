@@ -1,4 +1,5 @@
 'use strict';
+const { getKey } = require('./keys');
 /**
  * Real phone calls (Twilio / Exotel). In this prototype the browser
  * "simulated call" is the demo; this module only reports whether telephony is
@@ -9,7 +10,7 @@
 const VARS = ['TWILIO_ACCOUNT_SID', 'TWILIO_AUTH_TOKEN', 'TWILIO_FROM_NUMBER'];
 
 function mode() {
-  return VARS.every((v) => !!process.env[v]) ? 'twilio' : 'not_set';
+  return VARS.every((v) => !!getKey(v)) ? 'twilio' : 'not_set';
 }
 
 /** → { status, body } for POST /api/telephony/call */

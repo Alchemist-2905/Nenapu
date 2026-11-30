@@ -1,4 +1,5 @@
 'use strict';
+const { getKey } = require('./keys');
 /**
  * Optional Sarvam AI speech (Indian-language TTS + STT). Only used when
  * SARVAM_API_KEY is set; otherwise every call throws KeyNotSetError and the
@@ -12,7 +13,7 @@ class KeyNotSetError extends Error {
 const BASE = process.env.SARVAM_BASE_URL || 'https://api.sarvam.ai';
 const TIMEOUT_MS = 15000;
 
-function enabled() { return !!process.env.SARVAM_API_KEY; }
+function enabled() { return !!getKey('SARVAM_API_KEY'); }
 function requireKey() { if (!enabled()) throw new KeyNotSetError(); }
 function langCode(lang) { return !lang || lang === 'kn' ? 'kn-IN' : lang === 'en' ? 'en-IN' : lang; }
 
@@ -31,7 +32,7 @@ async function tts(text, lang = 'kn') {
   return withTimeout(async (signal) => {
     const res = await fetch(`${BASE}/text-to-speech`, {
       method: 'POST', signal,
-      headers: { 'content-type': 'application/json', 'api-subscription-key': process.env.SARVAM_API_KEY },
+      headers: { 'content-type': 'application/json', 'api-subscription-key': getKey('SARVAM_API_KEY') },
       body: JSON.stringify(body),
     });
     if (!res.ok) throw new Error(`Sarvam TTS ${res.status}: ${(await res.text()).slice(0, 200)}`);
@@ -53,7 +54,7 @@ async function stt(audio, contentType = 'audio/webm', lang = 'kn') {
     if (process.env.SARVAM_STT_MODEL) form.append('model', process.env.SARVAM_STT_MODEL);
     const res = await fetch(`${BASE}/speech-to-text`, {
       method: 'POST', signal,
-      headers: { 'api-subscription-key': process.env.SARVAM_API_KEY },
+      headers: { 'api-subscription-key': getKey('SARVAM_API_KEY') },
       body: form,
     });
     if (!res.ok) throw new Error(`Sarvam STT ${res.status}: ${(await res.text()).slice(0, 200)}`);

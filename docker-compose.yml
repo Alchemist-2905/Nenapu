@@ -1,6 +1,8 @@
-# Starts with NO .env file and NO keys: every variable below is optional and
-# defaults to empty. Put keys in your shell or a .env file next to this one to
-# enable the optional LLM / Sarvam voice / Twilio features.
+# One command: `docker compose up --build`, then open http://localhost:3001
+#
+# No API keys are used or passed into the container. Even if the computer has
+# keys set (e.g. ANTHROPIC_API_KEY), the app ignores them and runs on its built-in
+# Kannada engine, browser speech recognition and the bundled Kannada voice.
 services:
   nenapu:
     build: .
@@ -8,21 +10,9 @@ services:
       - "3001:3000"
     environment:
       PORT: "3000"
+      DATA_DIR: /app/data
       # Link printed in the startup log; keep in sync with the host port above
       PUBLIC_URL: http://localhost:3001
-      DATA_DIR: /app/data
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      LLM_MODEL: ${LLM_MODEL:-claude-sonnet-4-5}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
-      LLM_TIMEOUT_MS: ${LLM_TIMEOUT_MS:-6000}
-      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
-      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-}
-      SARVAM_TTS_SPEAKER: ${SARVAM_TTS_SPEAKER:-}
-      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-}
-      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
-      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
-      TWILIO_FROM_NUMBER: ${TWILIO_FROM_NUMBER:-}
     volumes:
       - nenapu-data:/app/data
     restart: unless-stopped

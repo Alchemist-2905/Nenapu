@@ -56,13 +56,9 @@ Amma speaks ──► Speech-to-text (Chrome kn-IN · or Sarvam AI)
 - **Medical questions:** always referred to the doctor. Nenapu never diagnoses.
 - **Any service down:** it falls back to the next option, and the call never breaks.
 
-## Optional keys (`.env.example`)
+## No API keys, ever
 
-| Variable | Enables |
-|---|---|
-| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | LLM understanding of open answers |
-| `SARVAM_API_KEY` | Sarvam AI Kannada text-to-speech and speech-to-text |
-| `TWILIO_*` | Real phone calls (planned for the finale; the prototype says "key not set") |
+Nenapu runs entirely on its own code: the Kannada understanding engine, Chrome's speech recognition and the bundled Kannada voice. **No key is used, even if your computer has one set.** `docker-compose.yml` passes no keys into the container, and the app ignores any key unless `NENAPU_ENABLE_KEYS=1` is set on purpose. The code for optional future integrations (LLM, Sarvam voice, Twilio calls) lives in `src/providers/`, and those features show "key not set" when off.
 
 ## Project layout
 

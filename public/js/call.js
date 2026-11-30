@@ -36,11 +36,40 @@
   function show(screen) {
     [el.incoming, el.incall, el.ended].forEach((s) => { s.hidden = s !== screen; });
   }
-  function setMode(mode) { // 'speaking' | 'listening' | 'idle'
+  /* ---------- Live demo bridge: only when embedded in demo.html (same origin) ---------- */
+  const EMBEDDED = window.parent && window.parent !== window;
+  function emit(type, payload) {
+    if (!EMBEDDED) return;
+    try { window.parent.postMessage({ source: 'nenapu-call', type, payload: payload === undefined ? null : payload }, location.origin); } catch (_) { /* ignore */ }
+  }
+
+  /* ---------- Voice orb state: ringing | speaking | listening | thinking | waiting | idle ---------- */
+  const ORB_STATES = ['ringing', 'speaking', 'listening', 'thinking', 'waiting', 'idle'];
+  const STATE_LABEL = {
+    speaking: ['ನೆನಪು ಮಾತಾಡ್ತಿದೆ', 'Nenapu is speaking'],
+    listening: ['ಮಾತಾಡಿ, ಕೇಳ್ತಾ ಇದ್ದೀನಿ', 'Listening…'],
+    thinking: ['ಅರ್ಥ ಮಾಡ್ಕೊಳ್ತಿದ್ದೀನಿ', 'Understanding…'],
+    waiting: [null, 'Tap or type your answer']
+  };
+  const phoneEl = document.querySelector('.phone');
+  function setOrb(mode) {
+    if (!phoneEl) return;
+    ORB_STATES.forEach((s) => phoneEl.classList.toggle('orb-' + s, s === mode));
+  }
+  function setStateLabel(kn, en) {
+    el.stateLine.replaceChildren();
+    if (kn) el.stateLine.appendChild(h('span', { class: 'sl-kn', lang: 'kn' }, kn));
+    if (kn && en) el.stateLine.appendChild(h('span', { class: 'sl-sep', 'aria-hidden': 'true' }, ' · '));
+    if (en) el.stateLine.appendChild(h('span', { class: 'sl-en' }, en));
+  }
+  let lastMode = null;
+  function setMode(mode) { // 'speaking' | 'listening' | 'thinking' | 'waiting' | 'idle'
     el.avatar.classList.toggle('speaking', mode === 'speaking');
     el.avatar.classList.toggle('listening', mode === 'listening');
-    el.stateLine.textContent = mode === 'speaking' ? 'Nenapu is speaking…'
-      : mode === 'listening' ? 'Listening… speak now' : mode === 'waiting' ? 'Tap or type your answer' : '';
+    setOrb(mode);
+    const lbl = STATE_LABEL[mode];
+    if (lbl) setStateLabel(lbl[0], lbl[1]); else setStateLabel(null, null);
+    if (mode !== lastMode) { lastMode = mode; emit('state', { state: mode }); }
   }
   function caption(line) {
     el.capKn.textContent = line.textKn || '';
@@ -77,112 +106,7 @@
   });
 
   /* ---------- "What Nenapu understood" chips ---------- */
-  const SLOT = { morning: 'Morning', afternoon: 'Afternoon', night: 'Night' };
-  const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
-
-  function understoodToChips(u) {
-    const out = []; // {text, cls}
-    if (!isObj(u)) return out;
-    const used = new Set();
-    const take = (k) => { used.add(k); return u[k]; };
-
-    // Medicines
-    const medLike = (m) => {
-      if (!isObj(m)) return;
-      const slot = SLOT[m.slot] || m.slot || '';
-      const name = m.name ? ' (' + m.name + ')' : '';
-      if (m.taken === true) out.push({ text: (slot ? slot + ' tablets' : 'Tablets') + name + ': taken ✅' });
-      else if (m.taken === false) out.push({ text: (slot ? slot + ' tablets' : 'Tablets') + name + ': not taken ❌', cls: 'warn' });
-    };
-    ['medicine', 'med'].forEach((k) => { if (k in u) medLike(take(k)); });
-    ['medicines', 'meds'].forEach((k) => { if (Array.isArray(u[k])) take(k).forEach(medLike); });
-    if ('taken' in u) {
-      const t = take('taken');
-      const slot = u.slot ? take('slot') : '';
-      if (t === true || t === false) medLike({ slot, taken: t, name: u.medicineName });
-    }
-    if ('ate' in u) {
-      const a = take('ate');
-      if (a === true) out.push({ text: 'Food: has eaten ✅' });
-      else if (a === false) out.push({ text: 'Food: not eaten ❌', cls: 'warn' });
-    }
-    if ('mood' in u && u.mood) {
-      const m = take('mood');
-      out.push({ text: 'Mood: ' + m + ({ good: ' 😊', okay: ' 😐', low: ' 😟' }[m] || ''), cls: m === 'low' ? 'warn' : '' });
-    }
-    // Red flags first visually
-    const flags = [];
-    ['redFlag', 'redflag'].forEach((k) => { if (k in u && u[k]) flags.push(take(k)); });
-    ['redFlags', 'redflags'].forEach((k) => { if (Array.isArray(u[k])) flags.push.apply(flags, take(k)); });
-    flags.forEach((f) => {
-      const t = isObj(f) ? (f.text || f.kind) : f === true ? 'detected' : String(f);
-      out.unshift({ text: '🚨 Red flag: ' + t, cls: 'bad' });
-    });
-    // Concerns
-    const concerns = [];
-    if ('concern' in u && u.concern) concerns.push(take('concern'));
-    if (Array.isArray(u.concerns)) concerns.push.apply(concerns, take('concerns'));
-    concerns.forEach((c) => {
-      if (isObj(c)) {
-        const label = c.kind === 'medical_question' ? 'Medical question: ' : 'Concern: ';
-        out.push({ text: label + (c.text || c.kind) + (c.since ? ' · ' + c.since : ''), cls: 'warn' });
-      } else out.push({ text: 'Concern: ' + c, cls: 'warn' });
-    });
-    // Duration: merge into a single concern chip when there is exactly one ("Concern: knee pain · 3 days").
-    const dur = u.duration || u.since || null;
-    used.add('duration'); used.add('since');
-    if (dur) {
-      const lone = concerns.length === 1 && out.length && /^Concern: /.test(out[out.length - 1].text) && !/ · /.test(out[out.length - 1].text);
-      if (lone) out[out.length - 1].text += ' · ' + dur;
-      else out.push({ text: 'Since: ' + dur, cls: 'warn' });
-    }
-    // Yes/no answer to the current question → readable by step.
-    const yn = isObj(u.yesNo) ? u.yesNo.value : (typeof u.yesNo === 'boolean' ? u.yesNo : undefined);
-    used.add('yesNo');
-    if (yn === true || yn === false) {
-      const step = u.step || '';
-      const m = /^med_(\w+)$/.exec(step);
-      if (m) out.push({ text: (SLOT[m[1]] || m[1]) + ' tablets: ' + (yn ? 'taken ✅' : 'not taken ❌'), cls: yn ? '' : 'warn' });
-      else if (step === 'food') out.push({ text: 'Food: ' + (yn ? 'has eaten ✅' : 'not eaten ❌'), cls: yn ? '' : 'warn' });
-      else out.push({ text: 'Answer: ' + (yn ? 'yes' : 'no'), cls: 'info' });
-    }
-    if ('strike' in u) {
-      const n = take('strike');
-      const why = u.reason === 'silence' ? 'No answer heard' : 'Didn\'t catch that clearly';
-      used.add('reason');
-      out.push({ text: why + ' · try ' + n + ' of 3', cls: n >= 3 ? 'bad' : 'info' });
-    }
-    if ('note' in u && u.note) out.push({ text: 'Noted as said: “' + take('note') + '”', cls: 'info' });
-    if (u.llm) { used.add('llm'); out.push({ text: '✨ Also checked by the AI model', cls: 'info' }); }
-    if ('medicalQuestion' in u && u.medicalQuestion) {
-      const q = take('medicalQuestion');
-      out.push({ text: 'Medical question: ' + (q === true ? 'asked — told to ask the doctor, family informed' : (isObj(q) ? q.text : q)), cls: 'warn' });
-    }
-    ['messageForChild', 'message'].forEach((k) => {
-      if (k in u && u[k]) out.push({ text: '💬 Message: “' + take(k) + '”', cls: 'info' });
-    });
-    if ('yesno' in u && u.yesno != null && !out.length) {
-      const v = take('yesno');
-      out.push({ text: 'Answer: ' + (v === true || v === 'yes' ? 'yes' : v === false || v === 'no' ? 'no' : String(v)), cls: 'info' });
-    }
-    if ('silence' in u && u.silence) { take('silence'); out.push({ text: 'No answer heard (silence)', cls: 'info' }); }
-    if ('event' in u && u.event) {
-      const ev = take('event');
-      if (!('strike' in u)) out.push({ text: ({ silence: 'No answer heard (silence)', hangup: 'Call hung up', declined: 'Call declined', no_answer: 'No answer' }[ev] || 'Event: ' + ev), cls: 'info' });
-    }
-
-    // Anything else: show generically (skip noisy/internal keys).
-    const skip = new Set(['step', 'intent', 'raw', 'normalized', 'normalised', 'text', 'transcript', 'confidence', 'source', 'usedLLM', 'slot', 'medicineName', 'yesno']);
-    Object.keys(u).forEach((k) => {
-      if (used.has(k) || skip.has(k)) return;
-      const v = u[k];
-      if (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length)) return;
-      const val = isObj(v) || Array.isArray(v) ? JSON.stringify(v) : String(v);
-      out.push({ text: k + ': ' + val, cls: 'info' });
-    });
-    if (!out.length && u.intent) out.push({ text: 'Understood: ' + u.intent, cls: 'info' });
-    return out;
-  }
+  const understoodToChips = window.Nenapu.understoodChips;
 
   function addUnderstood(u, step, heardText) {
     const chips = understoodToChips(u);
@@ -274,7 +198,7 @@
     while (!call.ended) {
       setMode('listening');
       const heard = await Promise.race([
-        voice.listen({ timeoutMs: 8000, onInterim: (t, isFinal) => setHeard(t, !isFinal) }),
+        voice.listen({ timeoutMs: 8000, onInterim: (t, isFinal) => { setHeard(t, !isFinal); emit('heard-interim', { text: t, final: !!isFinal }); } }),
         manual
       ]);
       if (call.ended) return null;
@@ -296,9 +220,11 @@
         } else if (heard.error === 'no-mic') {
           phoneNote(h('span', null, 'No microphone found on this device. Tap or type the answer instead.'));
         } else if (heard.error === 'network') {
-          phoneNote(h('span', null, 'Speech recognition needs an internet connection in Chrome. Tap or type the answer instead.'));
+          phoneNote(h('span', null, 'Could not reach the speech service. Check your internet / VPN, or open this page in Google Chrome or Microsoft Edge. Tap or type the answer for now.'));
+        } else if (heard.error === 'brave') {
+          phoneNote(h('span', null, 'Brave does not support voice recognition. Open this page in Google Chrome or Microsoft Edge to talk. Tap or type the answer for now.'));
         } else {
-          phoneNote(h('span', null, 'Voice input is not available here. Voice works best in Chrome. Tap or type the answer.'));
+          phoneNote(h('span', null, 'Voice input is not available here. Use Google Chrome or Microsoft Edge to talk. Tap or type the answer.'));
         }
         if (!voice.sttSupported) {
           showFallback(turn);
@@ -325,6 +251,7 @@
     for (const line of lines) {
       if (call.ended) return;
       caption(line);
+      emit('say', { textKn: line.textKn || '', textEn: line.textEn || '', clipId: line.clipId || null });
       setMode('speaking');
       await voice.speak(line);
     }
@@ -352,11 +279,12 @@
         if (!ans || call.ended) return;
         payload = ans.event === 'silence' ? { event: 'silence' } : { transcript: ans.transcript, confidence: ans.confidence == null ? null : ans.confidence };
         if (payload.event === 'silence') setHeard('(silence)', true);
+        emit('heard', payload.event === 'silence' ? { silence: true, step: turn.step } : { text: payload.transcript, step: turn.step });
       }
 
       let resp;
       try {
-        el.stateLine.textContent = 'Thinking…';
+        setMode('thinking');
         resp = await api.answer(call.callId, payload);
       } catch (e) {
         phoneNote(h('span', null, 'Could not send the answer: ' + e.message + ' Tap or type to try again.'));
@@ -367,6 +295,8 @@
       addUnderstood(resp.understood, turn.step, payload.transcript);
       showAlert(resp.alert);
       if (resp.report) call.lastReport = resp.report;
+      emit('understood', { understood: resp.understood || null, step: turn.step, heard: payload.transcript || null });
+      if (resp.alert) emit('alert', resp.alert);
 
       const next = resp.turn;
       if (!next) return finish();
@@ -389,6 +319,8 @@
     clearTimeout(call.ringTimer);
     call.pendingAnswer = null;
     const dur = call.startedAt ? fmtClock(Date.now() - call.startedAt) : null;
+    setOrb('idle');
+    emit('done', { title: opts.title || 'Call ended', duration: dur, report: call.lastReport || null, message: opts.message || null });
     el.endedTitle.textContent = opts.title || 'Call ended';
     el.endedTime.textContent = dur ? 'Duration ' + dur : '';
     const pid = call.parent ? call.parent.id : '';
@@ -422,6 +354,8 @@
     try {
       const turn = await ensureCall();
       show(el.incall);
+      setOrb('idle');
+      emit('state', { state: 'answered' });
       startTimer();
       // Warm the voice caches inside the user gesture window.
       voice.loadClips(); voice.loadHealth(); voice.findKnVoice();
@@ -445,6 +379,8 @@
       const resp = await api.answer(call.callId, { event });
       showAlert(resp.alert);
       addUnderstood(resp.understood, 'incoming', null);
+      emit('understood', { understood: resp.understood || null, step: 'incoming', heard: null });
+      if (resp.alert) emit('alert', resp.alert);
       if (resp.report) call.lastReport = resp.report;
       const lines = resp.turn ? linesOf(resp.turn) : [];
       const msg = lines.map((l) => l.textEn || l.textKn).filter(Boolean).join(' ') || 'Nenapu will try again in 15 minutes.';
@@ -463,12 +399,14 @@
     call.ended = true;
     voice.stop();
     setMode('idle');
-    el.stateLine.textContent = 'Hanging up…';
+    setStateLabel(null, 'Hanging up…');
     try {
       const resp = await api.answer(call.callId, { event: 'hangup' });
       if (resp) {
         addUnderstood(resp.understood, 'hangup', null);
         showAlert(resp.alert);
+        emit('understood', { understood: resp.understood || null, step: 'hangup', heard: null });
+        if (resp.alert) emit('alert', resp.alert);
         if (resp.report) call.lastReport = resp.report;
       }
     } catch (e) {
@@ -484,8 +422,12 @@
 
   /* ---------- Boot ---------- */
   async function boot() {
-    if (!voice.sttSupported) {
-      showIncomingMsg('Voice works best in Chrome. Here you can answer with big buttons or by typing.');
+    setOrb('ringing');
+    emit('reset', null);
+    if (voice.isBrave) {
+      showIncomingMsg('Brave does not support voice recognition. For the voice call, open this page in Google Chrome or Microsoft Edge. Here you can answer with big buttons or by typing.');
+    } else if (!voice.sttSupported) {
+      showIncomingMsg('Voice works in Google Chrome or Microsoft Edge. Here you can answer with big buttons or by typing.');
     }
     voice.loadClips();
     voice.loadHealth();
@@ -499,6 +441,7 @@
         el.incomingMsg.hidden = false;
         return;
       }
+      emit('state', { state: 'ringing', parent: { id: call.parent.id, name: call.parent.name, relation: call.parent.relation || 'Amma', childName: call.parent.childName || null } });
       el.parentLabel.textContent = 'Calling ' + call.parent.name + (call.parent.town ? ', ' + call.parent.town : '');
       document.title = 'Nenapu calling ' + call.parent.name;
       // Ring for 45s; if nobody answers, report no_answer like a real phone.
@@ -508,6 +451,14 @@
       showIncomingMsg('Could not reach the Nenapu server (' + e.message + '). Start it with "docker compose up" and reload.');
     }
   }
+
+  // Phone status-bar clock (decorative; shown inside the desktop handset frame).
+  const sbTime = $('sb-time');
+  function tickClock() {
+    if (sbTime) sbTime.textContent = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: false });
+  }
+  tickClock();
+  setInterval(tickClock, 15000);
 
   window.addEventListener('beforeunload', () => voice.stop());
   boot();

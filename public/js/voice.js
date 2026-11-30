@@ -8,6 +8,9 @@
   const { api } = window.Nenapu;
 
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // Brave exposes webkitSpeechRecognition but has no access to Google's speech
+  // servers, so every attempt fails with a 'network' error. Detect it up front.
+  const isBrave = !!(navigator.brave && typeof navigator.brave.isBrave === 'function');
 
   const state = {
     clips: null,          // Map id -> clip
@@ -21,7 +24,7 @@
     currentRec: null,
     noVoiceNoted: false,
     lastMethod: null,
-    sttSupported: !!Rec,
+    sttSupported: !!Rec && !isBrave,
     sttBlocked: false
   };
 
@@ -195,6 +198,7 @@
   async function listen(opts) {
     opts = opts || {};
     const timeoutMs = opts.timeoutMs || 8000;
+    if (isBrave) return { event: 'error', error: 'brave' };
     if (!Rec || state.sttBlocked) return { event: 'error', error: 'unsupported' };
     // Never listen while speaking (echo). Wait until speech has finished.
     while (state.speaking) await wait(100);
@@ -205,11 +209,19 @@
     const started = Date.now();
     const token = stopToken;
     let quickEnds = 0;
+    let networkRetries = 0;
     for (;;) {
       const remaining = timeoutMs - (Date.now() - started);
       if (remaining < 400) return { event: 'silence' };
       const t0 = Date.now();
       const r = await listenOnce(remaining, opts);
+      // Google's speech service sometimes fails once; retry twice before giving up.
+      if (r.event === 'error' && r.error === 'network' && networkRetries < 2) {
+        networkRetries++;
+        if (token !== stopToken) return { event: 'aborted' };
+        await wait(600);
+        continue;
+      }
       if (r.event !== 'ended-early') return r;
       if (token !== stopToken) return { event: 'aborted' };
       if (Date.now() - t0 < 1000) quickEnds++;
@@ -316,7 +328,8 @@
 
   window.NenapuVoice = {
     speak, listen, stop, on, loadClips, loadHealth, findKnVoice, readingDelay,
-    get sttSupported() { return !!Rec && !state.sttBlocked; },
+    get sttSupported() { return !!Rec && !isBrave && !state.sttBlocked; },
+    get isBrave() { return isBrave; },
     get speaking() { return state.speaking; },
     get listening() { return state.listening; },
     get method() { return state.lastMethod; }

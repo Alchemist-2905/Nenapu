@@ -206,5 +206,114 @@
     ]);
   }
 
-  window.Nenapu = { api, h, txt, param, fmtDate, timeAgo, confirmDialog, notice, statusPill, reportCard, STATUS_LABEL, SLOT_LABEL, KN_RE };
+  /* ---------- "What Nenapu understood" chips (shared by call screen + demo stage) ---------- */
+  const SLOT = { morning: 'Morning', afternoon: 'Afternoon', night: 'Night' };
+  const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+
+  /** understood object from /answer → [{text, cls}] readable chips. */
+  function understoodChips(u) {
+    const out = []; // {text, cls}
+    if (!isObj(u)) return out;
+    const used = new Set();
+    const take = (k) => { used.add(k); return u[k]; };
+
+    // Medicines
+    const medLike = (m) => {
+      if (!isObj(m)) return;
+      const slot = SLOT[m.slot] || m.slot || '';
+      const name = m.name ? ' (' + m.name + ')' : '';
+      if (m.taken === true) out.push({ text: (slot ? slot + ' tablets' : 'Tablets') + name + ': taken ✅' });
+      else if (m.taken === false) out.push({ text: (slot ? slot + ' tablets' : 'Tablets') + name + ': not taken ❌', cls: 'warn' });
+    };
+    ['medicine', 'med'].forEach((k) => { if (k in u) medLike(take(k)); });
+    ['medicines', 'meds'].forEach((k) => { if (Array.isArray(u[k])) take(k).forEach(medLike); });
+    if ('taken' in u) {
+      const t = take('taken');
+      const slot = u.slot ? take('slot') : '';
+      if (t === true || t === false) medLike({ slot, taken: t, name: u.medicineName });
+    }
+    if ('ate' in u) {
+      const a = take('ate');
+      if (a === true) out.push({ text: 'Food: has eaten ✅' });
+      else if (a === false) out.push({ text: 'Food: not eaten ❌', cls: 'warn' });
+    }
+    if ('mood' in u && u.mood) {
+      const m = take('mood');
+      out.push({ text: 'Mood: ' + m + ({ good: ' 😊', okay: ' 😐', low: ' 😟' }[m] || ''), cls: m === 'low' ? 'warn' : '' });
+    }
+    // Red flags first visually
+    const flags = [];
+    ['redFlag', 'redflag'].forEach((k) => { if (k in u && u[k]) flags.push(take(k)); });
+    ['redFlags', 'redflags'].forEach((k) => { if (Array.isArray(u[k])) flags.push.apply(flags, take(k)); });
+    flags.forEach((f) => {
+      const t = isObj(f) ? (f.text || f.kind) : f === true ? 'detected' : String(f);
+      out.unshift({ text: '🚨 Red flag: ' + t, cls: 'bad' });
+    });
+    // Concerns
+    const concerns = [];
+    if ('concern' in u && u.concern) concerns.push(take('concern'));
+    if (Array.isArray(u.concerns)) concerns.push.apply(concerns, take('concerns'));
+    concerns.forEach((c) => {
+      if (isObj(c)) {
+        const label = c.kind === 'medical_question' ? 'Medical question: ' : 'Concern: ';
+        out.push({ text: label + (c.text || c.kind) + (c.since ? ' · ' + c.since : ''), cls: 'warn' });
+      } else out.push({ text: 'Concern: ' + c, cls: 'warn' });
+    });
+    // Duration: merge into a single concern chip when there is exactly one ("Concern: knee pain · 3 days").
+    const dur = u.duration || u.since || null;
+    used.add('duration'); used.add('since');
+    if (dur) {
+      const lone = concerns.length === 1 && out.length && /^Concern: /.test(out[out.length - 1].text) && !/ · /.test(out[out.length - 1].text);
+      if (lone) out[out.length - 1].text += ' · ' + dur;
+      else out.push({ text: 'Since: ' + dur, cls: 'warn' });
+    }
+    // Yes/no answer to the current question → readable by step.
+    const yn = isObj(u.yesNo) ? u.yesNo.value : (typeof u.yesNo === 'boolean' ? u.yesNo : undefined);
+    used.add('yesNo');
+    if (yn === true || yn === false) {
+      const step = u.step || '';
+      const m = /^med_(\w+)$/.exec(step);
+      if (m) out.push({ text: (SLOT[m[1]] || m[1]) + ' tablets: ' + (yn ? 'taken ✅' : 'not taken ❌'), cls: yn ? '' : 'warn' });
+      else if (step === 'food') out.push({ text: 'Food: ' + (yn ? 'has eaten ✅' : 'not eaten ❌'), cls: yn ? '' : 'warn' });
+      else out.push({ text: 'Answer: ' + (yn ? 'yes' : 'no'), cls: 'info' });
+    }
+    if ('strike' in u) {
+      const n = take('strike');
+      const why = u.reason === 'silence' ? 'No answer heard' : 'Didn\'t catch that clearly';
+      used.add('reason');
+      out.push({ text: why + ' · try ' + n + ' of 3', cls: n >= 3 ? 'bad' : 'info' });
+    }
+    if ('note' in u && u.note) out.push({ text: 'Noted as said: “' + take('note') + '”', cls: 'info' });
+    if (u.llm) { used.add('llm'); out.push({ text: '✨ Also checked by the AI model', cls: 'info' }); }
+    if ('medicalQuestion' in u && u.medicalQuestion) {
+      const q = take('medicalQuestion');
+      out.push({ text: 'Medical question: ' + (q === true ? 'asked — told to ask the doctor, family informed' : (isObj(q) ? q.text : q)), cls: 'warn' });
+    }
+    ['messageForChild', 'message'].forEach((k) => {
+      if (k in u && u[k]) out.push({ text: '💬 Message: “' + take(k) + '”', cls: 'info' });
+    });
+    if ('yesno' in u && u.yesno != null && !out.length) {
+      const v = take('yesno');
+      out.push({ text: 'Answer: ' + (v === true || v === 'yes' ? 'yes' : v === false || v === 'no' ? 'no' : String(v)), cls: 'info' });
+    }
+    if ('silence' in u && u.silence) { take('silence'); out.push({ text: 'No answer heard (silence)', cls: 'info' }); }
+    if ('event' in u && u.event) {
+      const ev = take('event');
+      if (!('strike' in u)) out.push({ text: ({ silence: 'No answer heard (silence)', hangup: 'Call hung up', declined: 'Call declined', no_answer: 'No answer' }[ev] || 'Event: ' + ev), cls: 'info' });
+    }
+
+    // Anything else: show generically (skip noisy/internal keys).
+    const skip = new Set(['step', 'intent', 'raw', 'normalized', 'normalised', 'text', 'transcript', 'confidence', 'source', 'usedLLM', 'slot', 'medicineName', 'yesno']);
+    Object.keys(u).forEach((k) => {
+      if (used.has(k) || skip.has(k)) return;
+      const v = u[k];
+      if (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length)) return;
+      const val = isObj(v) || Array.isArray(v) ? JSON.stringify(v) : String(v);
+      out.push({ text: k + ': ' + val, cls: 'info' });
+    });
+    if (!out.length && u.intent) out.push({ text: 'Understood: ' + u.intent, cls: 'info' });
+    return out;
+  }
+
+  window.Nenapu = { api, h, txt, param, fmtDate, timeAgo, confirmDialog, notice, statusPill, reportCard, STATUS_LABEL, SLOT_LABEL, KN_RE, understoodChips };
 })();

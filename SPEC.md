@@ -8,7 +8,7 @@ A daily Kannada voice check-in **phone call** for elderly parents living alone. 
 2. **Child (family user):** 25–40, works in Bangalore/another city, sets up the parent and reads the dashboard / WhatsApp summary.
 
 ## Hackathon build rules (MUST pass)
-- Public GitHub repo, `docker-compose.yml`, app on port **3000** → `docker compose up` shows the app home page.
+- Public GitHub repo, `docker-compose.yml`, host port **3001** (`"3001:3000"`, container listens on 3000) → `docker compose up` shows the app home page at http://localhost:3001.
 - Starts and shows main screen with **no keys and no `.env`**. Features needing keys show "key not set".
 - `.env.example` with placeholders.
 - 300+ lines of our own code (we will have far more).
@@ -18,7 +18,7 @@ A daily Kannada voice check-in **phone call** for elderly parents living alone. 
 - Storage: JSON file at `DATA_DIR` (default `./data`) `db.json`, created + seeded on first start. Docker volume mounts `/app/data`.
 - Voice in (prototype): browser Web Speech API, `lang = 'kn-IN'` (Chrome, no key). Optional server STT via Sarvam if `SARVAM_API_KEY`.
 - Voice out priority: (1) recorded clip for that prompt (Voice Studio) → (2) server TTS via Sarvam if key → (3) browser `speechSynthesis` with a `kn` voice if present → (4) captions only + small note "No Kannada voice on this browser — record prompts in Voice Studio".
-- Understanding: **built-in rule-based engine** (always works, offline). If `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` is set, open answers (wellbeing) are also sent to the LLM for extraction, with 6s timeout and fallback to rules on any error. Never block the call on the LLM.
+- Understanding: **built-in rule-based engine** (always works, offline). Keys are ignored unless `NENAPU_ENABLE_KEYS=1` (docker-compose passes none). Only with that opt-in and `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` set, open answers (wellbeing) are also sent to the LLM for extraction, with 6s timeout and fallback to rules on any error. Never block the call on the LLM.
 - Telephony (real phone calls): `TWILIO_ACCOUNT_SID`/`TWILIO_AUTH_TOKEN`/`TWILIO_FROM_NUMBER` or Exotel. In prototype the endpoint returns 501 with "Telephony key not set". The browser **simulated call** is the demo.
 
 ## Call flow (server-side state machine, `src/engine/`)
@@ -43,7 +43,7 @@ Prompts live in `src/locales/kn.json` (Kannada text + English caption) keyed by 
 - **Hang-up midway** (`event:"hangup"`): save partial report `incomplete` with whatever was learnt; alert only if a red flag or missed meds were already found.
 - **Mixed language / dialects**: yes/no and symptom lexicons include Kannada script, romanized Kannada (Kanglish), English, a few Hindi words, and common dialect forms (e.g. North Karnataka "ಹೌದ್ರಿ", "ಇಲ್ಲರಿ", "ತಗೊಂಡೀನಿ", "ಎದಿ ನೋವು"). Normalise: lowercase, strip punctuation, Kannada + Latin matching, substring match on stems.
 - **Numbers & durations**: "ಮೂರು ದಿನ", "3 days", "ಎರಡು ವಾರ", "ನಿನ್ನೆಯಿಂದ" (since yesterday) → duration text.
-- **LLM failure** → silent fallback to rules. **TTS failure** → next priority. **STT unsupported** (Firefox/Safari) → banner "Voice works best in Chrome" + big answer buttons + small text box (fallback only).
+- **LLM failure** → silent fallback to rules. **TTS failure** → next priority. **STT unsupported** (Firefox/Safari, or Brave, which has the API but no speech service) → banner "Voice works in Google Chrome or Microsoft Edge" + big answer buttons + small text box (fallback only).
 
 ## Report (per call)
 ```
